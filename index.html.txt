@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PUC Smart Test Portal – Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Student Login</h2>
+
+  <input type="email" id="email" placeholder="Enter Email">
+  <input type="password" id="password" placeholder="Enter Password">
+  <button id="loginBtn">Login</button>
+
+  <p>New student? <a href="signup.html">Create Account</a></p>
+
+  <hr>
+
+  <button id="googleLoginBtn">Login with Google</button>
+</div>
+
+<script type="module" src="firebase.js"></script>
+<script type="module" src="js/auth.js"></script>
+
+</body>
+</html>

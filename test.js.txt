@@ -1,0 +1,69 @@
+import { auth, db } from "../firebase.js";
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+import {
+  collection,
+  getDocs,
+  addDoc
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+let questions = [];
+let selectedAnswers = {};
+
+async function loadQuestions() {
+  const qSnap = await getDocs(collection(db, "questions"));
+  questions = [];
+
+  qSnap.forEach(doc => {
+    questions.push({ id: doc.id, ...doc.data() });
+  });
+
+  displayQuestions();
+}
+
+function displayQuestions() {
+  const container = document.getElementById("questionBox");
+  container.innerHTML = "";
+
+  questions.forEach((q, index) => {
+    let html = `
+      <div class="question-block">
+        <h3>Q${index + 1}. ${q.question}</h3>
+
+        <label><input type="radio" name="q${index}" value="A"> ${q.optionA}</label><br>
+        <label><input type="radio" name="q${index}" value="B"> ${q.optionB}</label><br>
+        <label><input type="radio" name="q${index}" value="C"> ${q.optionC}</label><br>
+        <label><input type="radio" name="q${index}" value="D"> ${q.optionD}</label><br>
+
+        <br>
+      </div>
+    `;
+
+    container.innerHTML += html;
+  });
+}
+
+document.getElementById("submitTestBtn").addEventListener("click", async () => {
+  let score = 0;
+
+  questions.forEach((q, index) => {
+    let selected = document.querySelector(`input[name="q${index}"]:checked`);
+    if (selected && selected.value === q.correct) {
+      score++;
+    }
+  });
+
+  localStorage.setItem("studentScore", score);
+
+  await addDoc(collection(db, "scores"), {
+    email: auth.currentUser.email,
+    score: score,
+    date: new Date()
+  });
+
+  window.location.href = "result.html";
+});
+
+loadQuestions();

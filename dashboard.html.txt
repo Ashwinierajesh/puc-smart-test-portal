@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard – PUC Smart Test Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Welcome to PUC Smart Test Portal</h2>
+
+  <button onclick="window.location.href='test.html'">Start Test</button>
+  <button onclick="window.location.href='leaderboard.html'">View Leaderboard</button>
+
+  <button id="logoutBtn" style="background:red;">Logout</button>
+</div>
+
+<script type="module" src="firebase.js"></script>
+<script type="module">
+import { auth } from "./firebase.js";
+import { signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  signOut(auth).then(() => {
+    window.location.href = "index.html";
+  });
+});
+</script>
+
+</body>
+</html>

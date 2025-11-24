@@ -1,0 +1,26 @@
+// Firebase configuration for PUC Smart Test Portal
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// Your Firebase project configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyAcFESq1OSBigBtXBVLi7ivVzcSJxWlm_4",
+  authDomain: "puc-smart-test-portal.firebaseapp.com",
+  projectId: "puc-smart-test-portal",
+  storageBucket: "puc-smart-test-portal.firebasestorage.app",
+  messagingSenderId: "891901343592",
+  appId: "1:891901343592:web:c2ac08a3f4fe557466c8dd",
+  measurementId: "G-F8SKCSZ8Q9"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+// Firebase services
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// Export for other JS files
+export { auth, db };
